@@ -11,6 +11,7 @@ import net.minecraft.client.option.SimpleOption;
 import net.minecraft.screen.ScreenTexts;
 import net.minecraft.text.Text;
 
+import java.util.List;
 import java.util.function.Consumer;
 
 public class SafeInteractScreen extends GameOptionsScreen {
@@ -21,7 +22,7 @@ public class SafeInteractScreen extends GameOptionsScreen {
     @Override
     protected void addOptions() {
         ModConfig c = ModConfig.get();
-        body.addAll(
+        List.<SimpleOption<?>>of(
                 bool("enabled", c.enabled, v -> c.enabled = v),
                 bool("actionBarEnabled", c.actionBarEnabled, v -> c.actionBarEnabled = v),
                 bool("buildGuardEnabled", c.buildGuardEnabled, v -> c.buildGuardEnabled = v),
@@ -40,7 +41,7 @@ public class SafeInteractScreen extends GameOptionsScreen {
                 integer("hudOpacity", c.hudOpacity, 10, 100, "%", v -> c.hudOpacity = v),
                 bool("soundsEnabled", c.soundsEnabled, v -> c.soundsEnabled = v),
                 integer("soundVolume", c.soundVolume, 0, 100, "%", v -> c.soundVolume = v)
-        );
+        ).forEach(body::addSingleOptionEntry);
     }
 
     private static SimpleOption<Boolean> bool(String name, boolean value, Consumer<Boolean> save) {
