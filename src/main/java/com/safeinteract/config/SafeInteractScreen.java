@@ -10,6 +10,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.options.OptionsSubScreen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
+import java.util.List;
 import java.util.function.Consumer;
 
 public class SafeInteractScreen extends OptionsSubScreen {
@@ -20,7 +21,7 @@ public class SafeInteractScreen extends OptionsSubScreen {
     @Override
     protected void addOptions() {
         ModConfig c = ModConfig.get();
-        list.addSmall(
+        List.<OptionInstance<?>>of(
                 bool("enabled", c.enabled, v -> c.enabled = v),
                 bool("actionBarEnabled", c.actionBarEnabled, v -> c.actionBarEnabled = v),
                 bool("buildGuardEnabled", c.buildGuardEnabled, v -> c.buildGuardEnabled = v),
@@ -39,7 +40,7 @@ public class SafeInteractScreen extends OptionsSubScreen {
                 integer("hudOpacity", c.hudOpacity, 10, 100, "%", v -> c.hudOpacity = v),
                 bool("soundsEnabled", c.soundsEnabled, v -> c.soundsEnabled = v),
                 integer("soundVolume", c.soundVolume, 0, 100, "%", v -> c.soundVolume = v)
-        );
+        ).forEach(list::addBig);
     }
 
     private static OptionInstance<Boolean> bool(String name, boolean value, Consumer<Boolean> save) {
